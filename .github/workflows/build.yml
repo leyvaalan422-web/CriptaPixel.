@@ -27,6 +27,12 @@ jobs:
 
       - name: Preparar Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: false
+          log-accepted-android-sdk-licenses: false
+
+      - name: Aceptar licencias Android
+        run: yes | sdkmanager --licenses
 
       - name: Instalar herramientas Android
         run: |
