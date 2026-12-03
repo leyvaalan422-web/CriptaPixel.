@@ -1,15 +1,16 @@
+
 name: Compilar CriptaPixel para Android
 
 on:
-  workflow_dispatch:
   push:
-    paths:
-      - "CriptaPixel_Android_GitHub.zip"
-      - ".github/workflows/build.yml"
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -28,6 +29,7 @@ jobs:
       - name: Preparar Android SDK
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> $GITHUB_ENV
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses || true
 
       - name: Instalar herramientas Android
@@ -42,10 +44,9 @@ jobs:
       - name: Compilar APK
         run: gradle --no-daemon -p project assembleDebug
 
-      - name: Publicar APK
+      - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
           name: CriptaPixel-debug-apk
           path: project/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 7
+          retention-days: 90
