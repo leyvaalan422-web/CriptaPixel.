@@ -149,7 +149,7 @@ void android_main(android_app* app) {
     Game game; app->userData=&game; app->onAppCmd=command; app->onInputEvent=input;
     while(true) {
         int events; android_poll_source* source;
-        while(ALooper_pollOnce(game.ready?16: -1,nullptr,&events,(void**)&source)>=0) {
+        while(ALooper_pollOnce.(game.ready?16: -1,nullptr,&events,(void**)&source)>=0) {
             if(source) source->process(app,source);
             if(app->destroyRequested){ termDisplay(game); return; }
             if(game.ready) break;
