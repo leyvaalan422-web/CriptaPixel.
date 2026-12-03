@@ -145,7 +145,6 @@ void command(android_app* app,int32_t cmd) {
     if(cmd==APP_CMD_TERM_WINDOW) termDisplay(*g);
 }
 void android_main(android_app* app) {
-    app_dummy();
     Game game; app->userData=&game; app->onAppCmd=command; app->onInputEvent=input;
     while(true) {
         int events; android_poll_source* source;
